@@ -3,6 +3,7 @@
 
 # python install 和环境变量设定
 
+
 # setuptools 36.0.1 download
 * [setuptools-36.0.1.zip (md5)](https://pypi.python.org/pypi/setuptools)下载
 * 解压缩并进入
