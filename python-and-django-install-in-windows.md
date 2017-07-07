@@ -25,4 +25,47 @@ django-admin.py startproject myDjangoProject
 ## 注意
 如果发生这个错误ImportError: No module named pytz，请使用easy_install.py pytz 安装
 
+## 错误对应
+``` python
+cd /xx/myDjangoProject
+python manage.py startapp app_name
 
+error 发生↓↓↓↓↓↓↓↓↓↓↓↓↓
+RuntimeError: maximum recursion depth exceeded while calling a Python object
+```
+* 解决办法：
+```
+原因出自Python\Lib\fuctools.py 
+把
+
+convert = {
+    '__lt__': [('__gt__', lambda self, other: other < self),
+               ('__le__', lambda self, other: not other < self),
+               ('__ge__', lambda self, other: not self < other)],
+    '__le__': [('__ge__', lambda self, other: other <= self),
+               ('__lt__', lambda self, other: not other <= self),
+               ('__gt__', lambda self, other: not self <= other)],
+    '__gt__': [('__lt__', lambda self, other: other > self),
+               ('__ge__', lambda self, other: not other > self),
+               ('__le__', lambda self, other: not self > other)],
+    '__ge__': [('__le__', lambda self, other: other >= self),
+               ('__gt__', lambda self, other: not other >= self),
+               ('__lt__', lambda self, other: not self >= other)]
+}
+改成
+
+convert = {
+    '__lt__': [('__gt__', lambda self, other: not (self < other or self == other)),
+               ('__le__', lambda self, other: self < other or self == other),
+               ('__ge__', lambda self, other: not self < other)],
+    '__le__': [('__ge__', lambda self, other: not self <= other or self == other),
+               ('__lt__', lambda self, other: self <= other and not self == other),
+               ('__gt__', lambda self, other: not self <= other)],
+    '__gt__': [('__lt__', lambda self, other: not (self > other or self == other)),
+               ('__ge__', lambda self, other: self > other or self == other),
+               ('__le__', lambda self, other: not self > other)],
+    '__ge__': [('__le__', lambda self, other: (not self >= other) or self == other),
+               ('__gt__', lambda self, other: self >= other and not self == other),
+               ('__lt__', lambda self, other: not self >= other)]
+}
+```
