@@ -23,4 +23,10 @@ c:>vagrant init
 
 启动
 c:>vagrant up
+
+链接：使用putty
+hostname：127.0.0.1
+port：2222
+username：root
+pwd：vagrant
 ```
